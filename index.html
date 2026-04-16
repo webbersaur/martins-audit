@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Audit &amp; Competitive Analysis — Martin's Aluminum Products | Webbersaurus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #FF6B35;
+      --color-primary-dark: #E55A2B;
+      --color-primary-light: #FF8A5C;
+      --color-dark: #1a1a2e;
+      --color-text: #333340;
+      --color-text-light: #6b6b80;
+      --color-white: #ffffff;
+      --color-gray-50: #f9fafb;
+      --color-gray-100: #f3f4f6;
+      --color-gray-200: #e5e7eb;
+      --color-gray-300: #d1d5db;
+      --color-red: #dc2626;
+      --color-red-bg: #fef2f2;
+      --color-red-border: #fca5a5;
+      --color-yellow: #d97706;
+      --color-yellow-bg: #fffbeb;
+      --color-yellow-border: #fcd34d;
+      --color-green: #16a34a;
+      --color-green-bg: #f0fdf4;
+      --color-green-border: #86efac;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-family);
+      color: var(--color-text);
+      line-height: 1.7;
+      font-size: 16px;
+      background: var(--color-gray-50);
+    }
+
+    /* --- Cover Page --- */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, var(--color-dark) 0%, #16213e 100%);
+      color: var(--color-white);
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: rgba(255, 107, 53, 0.08);
+    }
+
+    .cover-logo {
+      width: 240px;
+      height: auto;
+      margin-bottom: 2rem;
+    }
+
+    .cover-logo img {
+      width: 100%;
+      height: auto;
+    }
+
+    .cover-label {
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      color: var(--color-primary-light);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .cover h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      max-width: 750px;
+    }
+
+    .cover h1 span { color: var(--color-primary); }
+
+    .cover-subtitle {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 3rem;
+      max-width: 550px;
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 3rem;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .cover-meta strong {
+      color: rgba(255, 255, 255, 0.8);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    /* --- Document Body --- */
+    .document {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--color-white);
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.08);
+    }
+
+    .section {
+      padding: 3rem 4rem;
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    .section:last-child { border-bottom: none; }
+
+    .section-number {
+      display: inline-block;
+      background: var(--color-primary);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 32px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      color: var(--color-dark);
+      margin-bottom: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--color-dark);
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    p { margin-bottom: 1rem; }
+
+    /* --- Stats Grid --- */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+
+    .stat {
+      background: var(--color-gray-50);
+      border: 1px solid var(--color-gray-200);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+      margin-top: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- Severity Indicators --- */
+    .severity-critical {
+      background: var(--color-red-bg);
+      border-left: 4px solid var(--color-red);
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin-bottom: 1rem;
+    }
+
+    .severity-critical .severity-tag {
+      background: var(--color-red);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .severity-high {
+      background: var(--color-yellow-bg);
+      border-left: 4px solid var(--color-yellow);
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin-bottom: 1rem;
+    }
+
+    .severity-high .severity-tag {
+      background: var(--color-yellow);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    .severity-good {
+      background: var(--color-green-bg);
+      border-left: 4px solid var(--color-green);
+      padding: 1rem 1.25rem;
+      border-radius: 0 0.5rem 0.5rem 0;
+      margin-bottom: 1rem;
+    }
+
+    .severity-good .severity-tag {
+      background: var(--color-green);
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    /* --- Comparison Table --- */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+
+    .comparison-table th {
+      background: var(--color-dark);
+      color: var(--color-white);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .comparison-table td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--color-gray-200);
+      vertical-align: top;
+    }
+
+    .comparison-table tr:nth-child(even) td {
+      background: var(--color-gray-50);
+    }
+
+    .comparison-table .fail { color: var(--color-red); font-weight: 600; }
+    .comparison-table .warn { color: var(--color-yellow); font-weight: 600; }
+    .comparison-table .pass { color: var(--color-green); font-weight: 600; }
+
+    /* --- Findings List --- */
+    .findings {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .findings li {
+      padding: 1rem 1rem 1rem 3rem;
+      position: relative;
+      border-left: 3px solid #93c5fd;
+      margin-bottom: 0.75rem;
+      background: var(--color-gray-50);
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .findings li::before {
+      content: attr(data-icon);
+      position: absolute;
+      left: 0.6rem;
+      top: 1rem;
+      width: 22px;
+      height: 22px;
+      font-size: 0.85rem;
+      line-height: 22px;
+      text-align: center;
+    }
+
+    .findings li strong { color: var(--color-dark); }
+
+    /* --- Checklist --- */
+    .checklist {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+
+    .checklist li {
+      padding: 0.6rem 0 0.6rem 2rem;
+      position: relative;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--color-gray-100);
+    }
+
+    .checklist li::before {
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .checklist li.done::before { content: '✓'; color: var(--color-green); }
+    .checklist li.missing::before { content: '✕'; color: var(--color-red); }
+    .checklist li.partial::before { content: '~'; color: var(--color-yellow); }
+
+    /* --- Benefits Grid --- */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin: 1.5rem 0;
+    }
+
+    .benefit {
+      background: var(--color-gray-50);
+      border: 1px solid var(--color-gray-200);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .benefit-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .benefit p {
+      font-size: 0.85rem;
+      color: var(--color-text-light);
+      margin-bottom: 0;
+    }
+
+    /* --- Timeline --- */
+    .timeline {
+      margin: 2rem 0;
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.7rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--color-gray-200);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.05rem;
+      top: 0.35rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      border: 2px solid white;
+      box-shadow: 0 0 0 2px var(--color-primary-light);
+    }
+
+    .timeline-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item ul {
+      margin-left: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--color-text-light);
+    }
+
+    .timeline-item ul li { margin-bottom: 0.25rem; }
+
+    /* --- CTA Footer --- */
+    .cta-section {
+      background: linear-gradient(135deg, var(--color-dark) 0%, #16213e 100%);
+      color: var(--color-white);
+      text-align: center;
+      padding: 4rem;
+    }
+
+    .cta-section h2 {
+      color: var(--color-white);
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 500px;
+      margin: 0 auto 2rem;
+    }
+
+    .cta-contact {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-contact a {
+      color: var(--color-primary-light);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .cta-contact a:hover { color: var(--color-primary); }
+
+    .footer-brand {
+      margin-top: 3rem;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .footer-brand a {
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+    }
+
+    /* --- Heading page comparison --- */
+    .heading-audit {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.85rem;
+    }
+
+    .heading-audit th {
+      background: var(--color-dark);
+      color: var(--color-white);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .heading-audit td {
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid var(--color-gray-200);
+      vertical-align: top;
+    }
+
+    .heading-audit tr:nth-child(even) td { background: var(--color-gray-50); }
+
+    .heading-audit code {
+      background: var(--color-gray-100);
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    .tag-missing {
+      background: var(--color-red-bg);
+      color: var(--color-red);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .tag-present {
+      background: var(--color-green-bg);
+      color: var(--color-green);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+
+    .note-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+      color: #1e40af;
+    }
+
+    .note-box strong { color: #1e3a5f; }
+
+    @media print {
+      .cover { min-height: auto; padding: 4rem 2rem; page-break-after: always; }
+      .section { page-break-inside: avoid; }
+      .document { box-shadow: none; }
+      body { background: white; }
+    }
+
+    @media (max-width: 700px) {
+      .section { padding: 2rem 1.5rem; }
+      .cover h1 { font-size: 2rem; }
+      .cover-meta { flex-direction: column; gap: 1rem; }
+      .benefits-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .comparison-table { font-size: 0.8rem; }
+      .heading-audit { font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== COVER ========== -->
+  <div class="cover">
+    <div class="cover-logo"><img src="WebbersaurusW.png" alt="Webbersaurus"></div>
+    <div class="cover-label">SEO Audit &amp; Competitive Analysis</div>
+    <h1>Martin's Aluminum Products <span>vs. the Competition</span></h1>
+    <p class="cover-subtitle">A technical SEO audit with head-to-head competitive analysis against Brown Roofing Company, Inc.</p>
+    <div class="cover-meta">
+      <div><strong>Prepared for</strong>Martin's Aluminum Products LLC</div>
+      <div><strong>Prepared by</strong>Chris Hauman, Webbersaurus</div>
+      <div><strong>Date</strong>April 15, 2026</div>
+    </div>
+  </div>
+
+  <div class="document">
+
+    <!-- ========== SECTION 1: SNAPSHOT ========== -->
+    <div class="section">
+      <div class="section-number">1</div>
+      <h2>Company Snapshot</h2>
+      <p>Before diving into the technical details, here's a side-by-side look at both businesses and their current online presence.</p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Factor</th>
+            <th>Martin's Aluminum</th>
+            <th>Brown Roofing Co.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Website</strong></td>
+            <td>martinsaluminumremodeling.com</td>
+            <td>brownroofing.org</td>
+          </tr>
+          <tr>
+            <td><strong>Founded</strong></td>
+            <td>1961 (3rd generation)</td>
+            <td>1972 (50+ years)</td>
+          </tr>
+          <tr>
+            <td><strong>Headquarters</strong></td>
+            <td>Southbury, CT</td>
+            <td>Seymour, CT</td>
+          </tr>
+          <tr>
+            <td><strong>HIC License</strong></td>
+            <td>#0638658</td>
+            <td>#0549011</td>
+          </tr>
+          <tr>
+            <td><strong>Service Areas</strong></td>
+            <td class="warn">~12 towns</td>
+            <td class="pass">100+ towns (3 counties)</td>
+          </tr>
+          <tr>
+            <td><strong>Online Reviews</strong></td>
+            <td class="warn">4.4 stars / ~40 reviews</td>
+            <td class="pass">5 stars / multi-platform</td>
+          </tr>
+          <tr>
+            <td><strong>Core Services</strong></td>
+            <td>Gutters, roofing, vinyl siding</td>
+            <td>Roofing, gutters, siding, windows, doors, skylights, chimney</td>
+          </tr>
+          <tr>
+            <td><strong>Total Indexed Pages</strong></td>
+            <td class="fail">~34 pages</td>
+            <td class="pass">150+ pages</td>
+          </tr>
+          <tr>
+            <td><strong>Social Profiles</strong></td>
+            <td class="warn">Facebook only</td>
+            <td class="pass">8 platforms</td>
+          </tr>
+          <tr>
+            <td><strong>Online Booking</strong></td>
+            <td class="fail">No</td>
+            <td class="pass">Yes</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-number">34</div>
+          <div class="stat-label">Martin's Pages</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">150+</div>
+          <div class="stat-label">Brown's Pages</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">0</div>
+          <div class="stat-label">Schema Types Found</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Blog Posts Total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 2: HEADING STRUCTURE ========== -->
+    <div class="section">
+      <div class="section-number">2</div>
+      <h2>Heading Structure (H1 / H2 / H3)</h2>
+      <p>Search engines use heading tags to understand page hierarchy and topic relevance. Every page should have exactly one H1 tag, followed by logically nested H2s and H3s. Here's what we found:</p>
+
+      <h3>Martin's Aluminum &mdash; Page-by-Page H1 Audit</h3>
+
+      <table class="heading-audit">
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>H1 Tag</th>
+            <th>Status</th>
+            <th>Issue</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Homepage</strong></td>
+            <td><em>None found</em></td>
+            <td><span class="tag-missing">Missing</span></td>
+            <td>No H1 tag at all. Jumps straight to H2/H3 tags.</td>
+          </tr>
+          <tr>
+            <td><strong>/southbury-ct</strong></td>
+            <td><code>ROOFING COMPANY SERVING SOUTHBURY, CT</code></td>
+            <td><span class="tag-present">Present</span></td>
+            <td>Generic &mdash; doesn't mention gutters, their primary service.</td>
+          </tr>
+          <tr>
+            <td><strong>/roofing</strong></td>
+            <td><code>ROOFING SERVICES FOR SOUTHBURY, CT &amp; SURROUNDING AREAS</code></td>
+            <td><span class="tag-present">Present</span></td>
+            <td>Acceptable but could be more keyword-rich.</td>
+          </tr>
+          <tr>
+            <td><strong>/gutter-installation</strong></td>
+            <td><em>Unclear / implicit</em></td>
+            <td><span class="tag-missing">Unclear</span></td>
+            <td>Needs an explicit, keyword-rich H1.</td>
+          </tr>
+          <tr>
+            <td><strong>/gutters</strong></td>
+            <td colspan="3" style="color: var(--color-red); font-weight: 600;">Page returns 404 error &mdash; broken link</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="severity-critical">
+        <div class="severity-tag">Critical</div>
+        <strong>Homepage has zero H1 tags.</strong> The homepage heading hierarchy jumps from no H1 directly to H2 and H3 tags. Google uses the H1 as a primary relevance signal &mdash; this is one of the most fundamental on-page SEO elements.
+      </div>
+
+      <div class="severity-critical">
+        <div class="severity-tag">Critical</div>
+        <strong>Broken heading hierarchy.</strong> H3 tags are being used for service names ("GUTTER CLEANING", "GUTTER REPAIR", "ROOFING") that should be H2s. The hierarchy skips levels, which confuses search engine crawlers about content relationships.
+      </div>
+
+      <h3>Brown Roofing &mdash; What They Do Right</h3>
+      <table class="heading-audit">
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>H1 Tag</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Homepage</strong></td>
+            <td><code>Connecticut's Premier Roofing Company</code></td>
+            <td><span class="tag-present">Present</span></td>
+          </tr>
+          <tr>
+            <td><strong>/southbury-ct</strong></td>
+            <td><code>Southbury, CT Roofing &amp; Gutter Contractor</code></td>
+            <td><span class="tag-present">Present</span></td>
+          </tr>
+          <tr>
+            <td><strong>/roof-replacement</strong></td>
+            <td><code>Expert Roof Replacement Company in Milford, Fairfield, Trumbull &amp; Nearby</code></td>
+            <td><span class="tag-present">Present</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Brown maintains proper H1 &gt; H2 &gt; H3 &gt; H4 hierarchy throughout. Each page has a single, keyword-rich H1 with clean nesting below it.</p>
+    </div>
+
+    <!-- ========== SECTION 3: SCHEMA ========== -->
+    <div class="section">
+      <div class="section-number">3</div>
+      <h2>Schema / Structured Data Markup</h2>
+      <p>Schema markup (JSON-LD) tells Google exactly what your business is, what services you offer, and what customers say about you. It's required for rich results like FAQ dropdowns, star ratings, and knowledge panel enhancements in search results.</p>
+
+      <h3>Martin's Aluminum &mdash; Schema Audit</h3>
+
+      <ul class="checklist">
+        <li class="missing"><strong>LocalBusiness schema</strong> &mdash; Name, address, phone, hours, geo coordinates, logo, service area</li>
+        <li class="missing"><strong>Service schema</strong> &mdash; Individual services (gutter installation, roof repair, etc.) with descriptions</li>
+        <li class="missing"><strong>FAQ schema</strong> &mdash; 8 FAQs exist on the page but have no markup = no rich snippets in Google</li>
+        <li class="missing"><strong>Review / AggregateRating schema</strong> &mdash; Testimonials exist but aren't structured for search</li>
+        <li class="missing"><strong>BreadcrumbList schema</strong> &mdash; No breadcrumb navigation on any page</li>
+        <li class="missing"><strong>Organization schema</strong> &mdash; Logo, founding date, social profiles not structured</li>
+      </ul>
+
+      <div class="severity-critical">
+        <div class="severity-tag">Critical</div>
+        <strong>Zero schema types detected.</strong> Martin's has no structured data of any kind. This means zero eligibility for rich results &mdash; no FAQ dropdowns, no star ratings in search, no enhanced knowledge panel. The FAQ page alone has 8 questions ready to mark up for instant rich result eligibility.
+      </div>
+
+      <h3>Brown Roofing &mdash; Schema Status</h3>
+      <p>Brown also lacks JSON-LD schema markup on their pages. However, they compensate with:</p>
+      <ul class="findings">
+        <li data-icon="&rarr;"><strong>BBB Accredited Business badge</strong> &mdash; generates third-party structured data in Google's index</li>
+        <li data-icon="&rarr;"><strong>GuildQuality verified reviews</strong> &mdash; third-party review schema from GuildQuality's domain</li>
+        <li data-icon="&rarr;"><strong>8+ social profiles</strong> &mdash; stronger brand entity signals across platforms</li>
+        <li data-icon="&rarr;"><strong>YouTube videos</strong> &mdash; Google-owned platform with automatic structured data</li>
+      </ul>
+
+      <div class="note-box">
+        <strong>Opportunity:</strong> Since neither competitor uses schema, Martin's can gain a significant competitive edge by being the first to implement it. FAQ schema alone could add 2&ndash;3 extra lines of real estate in Google search results.
+      </div>
+    </div>
+
+    <!-- ========== SECTION 4: META TAGS ========== -->
+    <div class="section">
+      <div class="section-number">4</div>
+      <h2>Meta Tags &amp; Social Sharing</h2>
+      <p>Meta tags control how your pages appear in Google search results and on social media when someone shares a link.</p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Martin's</th>
+            <th>Brown Roofing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Title tags</strong></td>
+            <td class="warn">Present but not optimized for all services</td>
+            <td class="pass">Keyword-rich, location-targeted</td>
+          </tr>
+          <tr>
+            <td><strong>Meta descriptions</strong></td>
+            <td class="fail">Missing on key pages</td>
+            <td class="warn">Likely present but not confirmed</td>
+          </tr>
+          <tr>
+            <td><strong>Open Graph tags (og:title, og:image)</strong></td>
+            <td class="fail">Not detected</td>
+            <td class="fail">Not detected</td>
+          </tr>
+          <tr>
+            <td><strong>Twitter Card tags</strong></td>
+            <td class="fail">Not detected</td>
+            <td class="fail">Not detected</td>
+          </tr>
+          <tr>
+            <td><strong>Canonical tags</strong></td>
+            <td class="fail">Not visible</td>
+            <td class="fail">Not visible</td>
+          </tr>
+          <tr>
+            <td><strong>Viewport meta tag</strong></td>
+            <td class="warn">Not confirmed</td>
+            <td class="warn">Not confirmed</td>
+          </tr>
+          <tr>
+            <td><strong>Language attribute</strong></td>
+            <td class="warn">Not confirmed</td>
+            <td class="warn">Not confirmed</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="severity-high">
+        <div class="severity-tag">High Priority</div>
+        <strong>Missing meta descriptions.</strong> Without meta descriptions, Google auto-generates snippets from page content &mdash; often pulling awkward, fragmented text. Every page should have a unique, compelling description (under 160 characters) that includes target keywords and a call to action.
+      </div>
+
+      <div class="severity-high">
+        <div class="severity-tag">High Priority</div>
+        <strong>No Open Graph tags.</strong> When someone shares a Martin's page on Facebook, LinkedIn, or in a text message, it will show a generic preview with no image. Adding og:title, og:description, and og:image tags controls exactly how shared links appear.
+      </div>
+    </div>
+
+    <!-- ========== SECTION 5: TECHNICAL ISSUES ========== -->
+    <div class="section">
+      <div class="section-number">5</div>
+      <h2>Technical SEO Issues</h2>
+      <p>These are under-the-hood problems that affect how search engines crawl, index, and rank the site.</p>
+
+      <div class="severity-critical">
+        <div class="severity-tag">Critical</div>
+        <strong>/gutters page returns a 404 error.</strong> This is likely Martin's #1 service and the parent page is completely broken. The navigation link for "GUTTERS" uses an empty <code>href="#"</code> anchor &mdash; a crawl dead-end. Google can't follow it, and visitors clicking it go nowhere.
+      </div>
+
+      <div class="severity-critical">
+        <div class="severity-tag">Critical</div>
+        <strong>Empty navigation link.</strong> The "GUTTERS" dropdown in the main navigation uses <code>href="#"</code> instead of linking to an actual page. Search engine crawlers interpret this as a dead-end link with no destination.
+      </div>
+
+      <div class="severity-high">
+        <div class="severity-tag">High Priority</div>
+        <strong>Thank-you page indexed in sitemap.</strong> The /thank-you confirmation page is listed in the XML sitemap and may be getting indexed by Google. This page should either be removed from the sitemap or given a <code>noindex</code> meta tag to prevent it from appearing in search results.
+      </div>
+
+      <div class="severity-high">
+        <div class="severity-tag">High Priority</div>
+        <strong>No image lazy loading.</strong> All images load simultaneously when a visitor opens any page. On mobile connections, this slows down the initial page load. Adding <code>loading="lazy"</code> to below-the-fold images defers loading until the user scrolls to them.
+      </div>
+
+      <h3>Image Alt Text Audit</h3>
+      <ul class="checklist">
+        <li class="done"><strong>Logo image</strong> &mdash; "Martin's Aluminum Products LLC" (descriptive)</li>
+        <li class="missing"><strong>Hero/service images</strong> &mdash; Alt text missing or empty</li>
+        <li class="partial"><strong>Decorative images</strong> &mdash; Generic text like "top arrow", "bottom arrow"</li>
+      </ul>
+      <p>Missing alt text is both an accessibility violation (WCAG) and a missed SEO opportunity. Every service and project image should have descriptive, keyword-aware alt text (e.g., "seamless gutter installation on colonial home in Southbury CT").</p>
+
+      <h3>Form Accessibility</h3>
+      <div class="severity-high">
+        <div class="severity-tag">High Priority</div>
+        <strong>Contact form inputs lack <code>&lt;label&gt;</code> elements.</strong> The form fields for Name, Email, Phone, and Message don't have associated HTML labels. Screen readers can't associate field names with inputs &mdash; this is an ADA accessibility violation that can also impact Google's quality assessment.
+      </div>
+
+      <h3>Sitemap &amp; Robots.txt</h3>
+      <div class="severity-good">
+        <div class="severity-tag">Good</div>
+        <strong>Sitemap is well-structured.</strong> All 34 URLs include lastmod dates, changefreq (monthly), and priority values. The robots.txt is clean and references the sitemap correctly.
+      </div>
+    </div>
+
+    <!-- ========== SECTION 6: CONTENT DEPTH ========== -->
+    <div class="section">
+      <div class="section-number">6</div>
+      <h2>Content Depth &amp; Topical Authority</h2>
+      <p>Google favors websites that demonstrate deep expertise on a topic. Here's how both sites compare in content volume and quality:</p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Content Type</th>
+            <th>Martin's</th>
+            <th>Brown Roofing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Location pages (Southbury)</strong></td>
+            <td class="warn">~750 words, 40% unique / 60% template</td>
+            <td class="pass">~3,500 words with case studies &amp; testimonials</td>
+          </tr>
+          <tr>
+            <td><strong>Service pages (Roofing)</strong></td>
+            <td class="warn">~800 words, basic benefits</td>
+            <td class="pass">~2,500 words, materials, process, gallery</td>
+          </tr>
+          <tr>
+            <td><strong>Service pages (Gutters)</strong></td>
+            <td class="warn">~1,200 words (installation page only)</td>
+            <td class="pass">~2,000 words + Gutter Shutter system details</td>
+          </tr>
+          <tr>
+            <td><strong>Blog posts</strong></td>
+            <td class="fail">5 total (last post Jul 2025)</td>
+            <td class="pass">Active blog + video content</td>
+          </tr>
+          <tr>
+            <td><strong>FAQ page</strong></td>
+            <td class="warn">8 questions, no schema</td>
+            <td class="pass">FAQ + Glossary + Technical Papers</td>
+          </tr>
+          <tr>
+            <td><strong>Photo gallery</strong></td>
+            <td class="fail">Not found</td>
+            <td class="pass">Before/After + Photo Gallery + Videos</td>
+          </tr>
+          <tr>
+            <td><strong>Case studies</strong></td>
+            <td class="fail">None</td>
+            <td class="pass">Multiple with project narratives</td>
+          </tr>
+          <tr>
+            <td><strong>Video content</strong></td>
+            <td class="fail">None</td>
+            <td class="pass">YouTube channel + embedded videos</td>
+          </tr>
+          <tr>
+            <td><strong>Location pages total</strong></td>
+            <td class="warn">11 towns</td>
+            <td class="pass">100+ individual town pages</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="note-box">
+        <strong>Key Insight:</strong> Brown Roofing has roughly 5&ndash;7x the content volume. Their Southbury location page alone has nearly 5x more words and includes real case studies, customer testimonials, and before/after photos. This is the single biggest competitive gap.
+      </div>
+    </div>
+
+    <!-- ========== SECTION 7: LOCAL SEO ========== -->
+    <div class="section">
+      <div class="section-number">7</div>
+      <h2>Local SEO &amp; Online Presence</h2>
+      <p>For a local service business, Google Business Profile, reviews, and citations are the foundation of local search visibility.</p>
+
+      <h3>Review Ecosystem</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Martin's</th>
+            <th>Brown Roofing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Google (GBP)</strong></td>
+            <td>Listed, ~40 reviews</td>
+            <td>Listed, 5-star reviews featured</td>
+          </tr>
+          <tr>
+            <td><strong>Facebook</strong></td>
+            <td>86% recommend (12 reviews)</td>
+            <td>Active page</td>
+          </tr>
+          <tr>
+            <td><strong>Yelp</strong></td>
+            <td>Listed</td>
+            <td>Listed + linked from site</td>
+          </tr>
+          <tr>
+            <td><strong>BBB</strong></td>
+            <td>Profile exists</td>
+            <td>Accredited, badge on site</td>
+          </tr>
+          <tr>
+            <td><strong>Angi</strong></td>
+            <td>5.0 rating</td>
+            <td>Listed</td>
+          </tr>
+          <tr>
+            <td><strong>Instagram</strong></td>
+            <td class="fail">None</td>
+            <td class="pass">Active</td>
+          </tr>
+          <tr>
+            <td><strong>YouTube</strong></td>
+            <td class="fail">None</td>
+            <td class="pass">Video testimonials</td>
+          </tr>
+          <tr>
+            <td><strong>LinkedIn</strong></td>
+            <td class="fail">None</td>
+            <td class="pass">Company page</td>
+          </tr>
+          <tr>
+            <td><strong>Pinterest</strong></td>
+            <td class="fail">None</td>
+            <td class="pass">Project photos</td>
+          </tr>
+          <tr>
+            <td><strong>GuildQuality</strong></td>
+            <td class="fail">None</td>
+            <td class="pass">Verified reviews</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="severity-high">
+        <div class="severity-tag">High Priority</div>
+        <strong>No review generation strategy visible on the website.</strong> There are no "Leave us a review" links, no post-service follow-up prompts, and no review badges. Growing from 40 to 100+ Google reviews would significantly improve local pack rankings.
+      </div>
+
+      <h3>Citation &amp; Authority Signals</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Signal</th>
+            <th>Martin's</th>
+            <th>Brown Roofing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Industry affiliations</strong></td>
+            <td class="fail">None visible</td>
+            <td class="pass">IKO, GAF, ProVia, Velux, CertainTeed</td>
+          </tr>
+          <tr>
+            <td><strong>Community/PR links</strong></td>
+            <td class="fail">None visible</td>
+            <td class="pass">Roofing for Humanity, Press Releases, Awards</td>
+          </tr>
+          <tr>
+            <td><strong>Warranty page</strong></td>
+            <td class="warn">Mentioned but no dedicated page</td>
+            <td class="pass">Full warranty page ("The Klaus Promise" &mdash; 50 years)</td>
+          </tr>
+          <tr>
+            <td><strong>Financing</strong></td>
+            <td class="fail">Not offered</td>
+            <td class="pass">Dedicated financing page</td>
+          </tr>
+          <tr>
+            <td><strong>Meet the team</strong></td>
+            <td class="fail">No page</td>
+            <td class="pass">Full team page with bios</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ========== SECTION 8: KEYWORD OPPORTUNITIES ========== -->
+    <div class="section">
+      <div class="section-number">8</div>
+      <h2>Keyword Opportunities</h2>
+      <p>Based on Martin's service area (Southbury/Woodbury/Newtown corridor), these are high-value local keywords to target:</p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Target Keyword</th>
+            <th>Current Status</th>
+            <th>Action Needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>gutter installation Southbury CT</strong></td>
+            <td class="warn">Has location page, not optimized</td>
+            <td>Optimize H1, add schema, expand content</td>
+          </tr>
+          <tr>
+            <td><strong>seamless gutters Woodbury CT</strong></td>
+            <td class="fail">Weak / missing content</td>
+            <td>Create dedicated content targeting this</td>
+          </tr>
+          <tr>
+            <td><strong>copper gutters Connecticut</strong></td>
+            <td class="warn">Has page, likely thin</td>
+            <td>Expand with materials, gallery, pricing info</td>
+          </tr>
+          <tr>
+            <td><strong>roof repair Newtown CT</strong></td>
+            <td class="warn">Has location page</td>
+            <td>Add unique content, case studies</td>
+          </tr>
+          <tr>
+            <td><strong>gutter cleaning near me + [towns]</strong></td>
+            <td class="warn">Blog post exists, no service page</td>
+            <td>Dedicate service page per town</td>
+          </tr>
+          <tr>
+            <td><strong>vinyl siding Brookfield CT</strong></td>
+            <td class="warn">Has location page</td>
+            <td>Add before/after photos, content depth</td>
+          </tr>
+          <tr>
+            <td><strong>gutter repair [each town]</strong></td>
+            <td class="fail">No individual optimized pages</td>
+            <td>Build service+location combo pages</td>
+          </tr>
+          <tr>
+            <td><strong>how much do gutters cost CT</strong></td>
+            <td class="fail">No content</td>
+            <td>Blog post with pricing guide</td>
+          </tr>
+          <tr>
+            <td><strong>best gutter guards Connecticut</strong></td>
+            <td class="fail">No content</td>
+            <td>Comparison / educational blog post</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ========== SECTION 9: WHAT MARTIN'S DOES WELL ========== -->
+    <div class="section">
+      <div class="section-number">9</div>
+      <h2>What Martin's Does Well</h2>
+      <p>It's not all gaps &mdash; Martin's has genuine strengths to build on:</p>
+
+      <div class="benefits-grid">
+        <div class="benefit">
+          <div class="benefit-icon">&#9733;</div>
+          <h4>Heritage &amp; Trust</h4>
+          <p>Third-generation, family-owned since 1961. Longer track record than Brown Roofing by over a decade.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">&#9733;</div>
+          <h4>Niche Focus</h4>
+          <p>Gutter specialists &mdash; stronger niche authority vs. Brown's broader roofing focus. "The gutter experts" is a defensible position.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">&#9733;</div>
+          <h4>20-Year Gutter Warranty</h4>
+          <p>Strong warranty offering. Needs its own dedicated page to maximize SEO and conversion value.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">&#9733;</div>
+          <h4>Clean Sitemap</h4>
+          <p>Well-structured XML sitemap with lastmod dates, changefreq, and priority values all properly set.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">&#9733;</div>
+          <h4>Location Pages Exist</h4>
+          <p>11 town-specific pages already built &mdash; foundation is there, they just need content depth and technical optimization.</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-icon">&#9733;</div>
+          <h4>5.0 on Angi</h4>
+          <p>Perfect rating on Angi and 4.4 stars with 40 reviews across platforms. Strong reputation to leverage.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SECTION 10: ROADMAP ========== -->
+    <div class="section">
+      <div class="section-number">10</div>
+      <h2>Recommended Action Plan</h2>
+      <p>Prioritized by impact and urgency. The technical fixes come first because they unblock everything else.</p>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-label">Week 1 &mdash; Critical Fixes</div>
+          <h4>Stop the Bleeding</h4>
+          <ul>
+            <li>Add an H1 tag to the homepage (e.g., "Gutter Installation &amp; Roofing in Southbury, CT")</li>
+            <li>Fix the /gutters 404 &mdash; restore the page or redirect to /gutter-installation</li>
+            <li>Fix the empty <code>href="#"</code> in the Gutters navigation link</li>
+            <li>Add LocalBusiness JSON-LD schema to every page (name, address, phone, hours, geo, logo)</li>
+            <li>Add FAQ schema markup to the FAQ page &mdash; 8 questions ready to go</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-label">Weeks 2&ndash;3 &mdash; High Priority</div>
+          <h4>Foundation Building</h4>
+          <ul>
+            <li>Write unique meta descriptions for all 34 pages</li>
+            <li>Fix heading hierarchy across all pages (single H1 per page, proper nesting)</li>
+            <li>Add descriptive alt text to all service and project images</li>
+            <li>Add Service schema for each service page</li>
+            <li>Add Open Graph tags (og:title, og:description, og:image) to all pages</li>
+            <li>Remove thank-you page from sitemap or add noindex tag</li>
+            <li>Add <code>&lt;label&gt;</code> elements to all contact form inputs</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-label">Weeks 3&ndash;4 &mdash; Content Expansion</div>
+          <h4>Close the Content Gap</h4>
+          <ul>
+            <li>Expand service pages to 800+ words each with detailed descriptions</li>
+            <li>Add Middlebury, Oxford, and Watertown location pages with unique content</li>
+            <li>Create a dedicated warranty page highlighting the 20-year gutter guarantee</li>
+            <li>Build a before/after photo gallery page</li>
+            <li>Add breadcrumb navigation + BreadcrumbList schema</li>
+            <li>Implement image lazy loading (<code>loading="lazy"</code>)</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-label">Ongoing &mdash; Monthly</div>
+          <h4>Growth &amp; Authority</h4>
+          <ul>
+            <li>Publish 2 blog posts per month targeting long-tail keywords</li>
+            <li>Implement a review generation strategy (follow-up emails, "Review Us" links on site)</li>
+            <li>Expand social presence &mdash; at minimum add Instagram and regular GBP posts</li>
+            <li>Add video content (job-site walkthroughs, customer testimonials)</li>
+            <li>Local link building &mdash; chamber of commerce, local event sponsorships, realtor partnerships</li>
+            <li>Add online booking/scheduling functionality</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note-box">
+        <strong>The bottom line:</strong> Martin's has a stronger heritage (since 1961) and a tighter niche focus on gutters than Brown Roofing. The website is significantly underperforming the brand. With targeted technical fixes and strategic content expansion, Martin's can compete effectively in their core Southbury/Woodbury/Newtown corridor without needing to match Brown's statewide footprint.
+      </div>
+    </div>
+
+    <!-- ========== CTA FOOTER ========== -->
+    <div class="cta-section">
+      <h2>Ready to Get Started?</h2>
+      <p>Let's turn these findings into results. Reach out to discuss next steps and prioritize what makes sense for your business.</p>
+      <div class="cta-contact">
+        <a href="mailto:chrishauman@gmail.com">chrishauman@gmail.com</a>
+        <a href="tel:2035307396">203.530.7396</a>
+        <a href="https://webbersaur.us">webbersaur.us</a>
+      </div>
+      <div class="footer-brand"><img src="WebbersaurusW.png" alt="Webbersaurus" style="width: 40px; height: auto; vertical-align: middle; margin-right: 0.5rem;"><a href="https://webbersaur.us">Webbersaurus</a> &middot; Branford, CT</div>
+    </div>
+
+  </div>
+
+</body>
+</html>
